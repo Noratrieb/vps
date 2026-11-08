@@ -1,13 +1,11 @@
 { pkgs ? import <nixpkgs> { } }: pkgs.mkShell {
   packages = with pkgs; [
-    awscli
     colmena
     dig
     openssl
     caddy
     shellcheck
     git-crypt
-    opentofu
     wireguard-tools
     python311Packages.zstandard
     python311Packages.brotli
