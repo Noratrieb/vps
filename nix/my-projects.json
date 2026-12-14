@@ -36,12 +36,12 @@
     }
   },
   "cluelessh": {
-    "commit": "c711cd405da4b7951e554577d09c9576bedf7970",
+    "commit": "79e0128a8cad98f892b76159b92d2e9b3102ef58",
     "fetchFromGitHub": {
       "owner": "Noratrieb",
       "repo": "cluelessh",
-      "rev": "c711cd405da4b7951e554577d09c9576bedf7970",
-      "hash": "sha256-UTo5RUda/AcwGiPEeeliuA78TVMJzvBhhXs4Fr2+BGg="
+      "rev": "79e0128a8cad98f892b76159b92d2e9b3102ef58",
+      "hash": "sha256-MWYPg0qYXlpADUEue7/X7Yi7/+yGydHfw1siXWIXOiE="
     }
   },
   "widetom": {
