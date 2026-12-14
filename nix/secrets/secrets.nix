@@ -1,12 +1,12 @@
 let
-  dns1 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHT1stgiqG0CHwY66GXbduNJNNK5OR0e65GkisPwkcfb";
-  dns2 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDx/RO8KPR6kCKDZVFblRMp4G4weQegDHT1F8zGlUAid";
-  dimetrodon = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII4Xj3TsDPStoHquTfOlyxShbA/kgMfQskKN8jpfiY4R";
-  diplodocus = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID5s+zprxLgDhb6vxHgWjvzY8itKiWuKiX6QLGYo+OMu";
-  trilobite = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvupo7d9YMZw56qhjB+tZPijxiG1dKChLpkOWZN0Y7C";
-  triceratops = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP536z72AiOgRBvu6t11F2DQFnbspdz5x7rEwtOoFEay";
-  ptilodus = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ+xGbI29vtNduzORRRb5AbhcQ/fCePZzM659cas8WTa";
-  minipc = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINApZRrvK4RC1SU5m4OLbill7HZYPQtuvh/m/AB4q5dG";
+  dns1 = builtins.readFile ./keys/dns1.pub;
+  dns2 = builtins.readFile ./keys/dns2.pub;
+  dimetrodon = builtins.readFile ./keys/dimetrodon.pub;
+  diplodocus = builtins.readFile ./keys/diplodocus.pub;
+  trilobite = builtins.readFile ./keys/trilobite.pub;
+  triceratops = builtins.readFile ./keys/triceratops.pub;
+  ptilodus = builtins.readFile ./keys/ptilodus.pub;
+  minipc = builtins.readFile ./keys/minipc.pub;
 in
 {
   "widetom_bot_token.age".publicKeys = [ dimetrodon ];
