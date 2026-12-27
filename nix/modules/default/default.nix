@@ -331,7 +331,7 @@ in
         url = "http://pyroscope.internal:4040"
       }
       external_labels = {
-        "instance" = env("HOSTNAME"),
+        "instance" = sys.env("HOSTNAME"),
       }
     }
   '';

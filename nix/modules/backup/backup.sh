@@ -15,10 +15,9 @@ export HOME="$dir"
 trap "rm -rf $dir" EXIT
 
 echo "Logging into garage"
-export MC_CONFIG_DIR="$dir"
-mc alias set garage "$S3_ENDPOINT" "$S3_ACCESS_KEY" "$S3_SECRET_KEY" --api S3v4
 
-mc ls garage/backups
+export AWS_ACCESS_KEY_ID="$S3_ACCESS_KEY"
+export AWS_SECRET_ACCESS_KEY="$S3_SECRET_KEY"
 
 files=$(jq -c '.files[]' "$CONFIG_FILE")
 pg_dumps=$(jq -c '.pg_dumps[]' "$CONFIG_FILE")
@@ -36,7 +35,7 @@ for file_config in $files; do
     xz < "$filepath" > "$tmppath"
 
     echo "Uplading file"
-    mc put "$tmppath" "garage/$S3_BUCKET/$app/$time/$(basename "$filepath").xz"
+    aws --endpoint-url "$S3_ENDPOINT" s3 cp "$tmppath" "s3://$S3_BUCKET/$app/$time/$(basename "$filepath").xz"
     echo "Uploaded file"
 done
 
@@ -55,7 +54,7 @@ for pg_config in $pg_dumps; do
     xz -f "$tmppath" > "$tmppath.xz"
 
     echo "Uplading file"
-    mc put "$tmppath.xz" "garage/$S3_BUCKET/$app/$time/$dbName.bak.xz"
+    aws --endpoint-url "$S3_ENDPOINT" s3 cp "$tmppath" "garage/$S3_BUCKET/$app/$time/$dbName.bak.xz"
     echo "Uploaded file"
 
     podman exec "$containerName" rm "/tmp/db.bak"

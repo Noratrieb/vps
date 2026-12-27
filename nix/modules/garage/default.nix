@@ -7,7 +7,7 @@ in
   age.secrets.garage_secrets.file = ../../secrets/garage_secrets.age;
 
   environment.systemPackages = with pkgs; [
-    minio-client
+    # minio-client?
   ];
 
   networking.firewall.interfaces.wg0.allowedTCPPorts = [

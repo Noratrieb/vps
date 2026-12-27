@@ -6,7 +6,7 @@ let
       "github.com/sagikazarmark/caddy-fs-s3@v0.10.0"
       "github.com/caddy-dns/rfc2136@v1.0.0"
     ];
-    hash = "sha256-fB1jeipHnhTaKS9rD7Njg/Fewx+Gb4+i8ZMSAyF0jmY=";
+    hash = "sha256-lHNJCksueM3qyJf/0gx851w7Ib2xshQOMhtWOfsWMVQ=";
   };
 in
 {

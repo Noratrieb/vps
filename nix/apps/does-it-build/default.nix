@@ -32,10 +32,12 @@ in
   systemd.services.does-it-build = {
     description = "https://github.com/Noratrieb/does-it-build";
     wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" ];
+    after = [ "network.target" "nss-lookup.target" ];
     path = with pkgs; [ rustup gcc bash ];
 
     serviceConfig = {
+      Restart = "on-failure";
+      StartLimitInterval = 500;
       User = "does-it-build";
       Group = "does-it-build";
       ExecStart = "${lib.getExe' (does-it-build) "does-it-build" }";

@@ -1,7 +1,7 @@
 { pkgs, ... }: {
   services.matrix-continuwuity = {
     enable = true;
-    package = pkgs.matrix-continuwuity_latest;
+    package = pkgs.matrix-continuwuity;
     settings = {
       global = {
         server_name = "noratrieb.dev";
@@ -17,7 +17,7 @@
       };
     };
   };
-  environment.systemPackages = [ pkgs.matrix-continuwuity_latest ];
+  environment.systemPackages = [ pkgs.matrix-continuwuity ];
   services.caddy.virtualHosts."matrix.noratrieb.dev" = {
     extraConfig = ''
       encode zstd gzip

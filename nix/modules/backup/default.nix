@@ -54,7 +54,7 @@ in
       };
       backupScript = pkgs.writeShellApplication {
         name = "backup";
-        runtimeInputs = with pkgs; [ podman jq minio-client getent xz ];
+        runtimeInputs = with pkgs; [ podman jq awscli2 getent xz ];
         text = builtins.readFile ./backup.sh;
       };
     in

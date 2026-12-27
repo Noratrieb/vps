@@ -18,12 +18,12 @@
     }
   },
   "does-it-build": {
-    "commit": "5686e011fa029dd99d9f1fcd4af1b3a20982833f",
+    "commit": "aec7ce441f6eb91eee4942f463181cd482215a1f",
     "fetchFromGitHub": {
       "owner": "Noratrieb",
       "repo": "does-it-build",
-      "rev": "5686e011fa029dd99d9f1fcd4af1b3a20982833f",
-      "hash": "sha256-pIlSuRBu3qS4vylyFNGePgSUhNubfzplHILH+F16d8Y="
+      "rev": "aec7ce441f6eb91eee4942f463181cd482215a1f",
+      "hash": "sha256-Z9Sb3IeWPrJf9Z+U3xUqH9bxALvXmEY9Wp3+cP0Ks90="
     }
   },
   "upload.files.noratrieb.dev": {
@@ -36,12 +36,12 @@
     }
   },
   "cluelessh": {
-    "commit": "79e0128a8cad98f892b76159b92d2e9b3102ef58",
+    "commit": "1bda15df2efbbc67457dcec922e2a676f69a6209",
     "fetchFromGitHub": {
       "owner": "Noratrieb",
       "repo": "cluelessh",
-      "rev": "79e0128a8cad98f892b76159b92d2e9b3102ef58",
-      "hash": "sha256-MWYPg0qYXlpADUEue7/X7Yi7/+yGydHfw1siXWIXOiE="
+      "rev": "1bda15df2efbbc67457dcec922e2a676f69a6209",
+      "hash": "sha256-NXxZuriVLR9qaE1V6bhoMWj2FKJYnx6yZ6T5FWv6FIs="
     }
   },
   "widetom": {

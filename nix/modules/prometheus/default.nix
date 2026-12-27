@@ -120,6 +120,9 @@
 
     declarativePlugins = [
       pkgs.grafanaPlugins.victoriametrics-logs-datasource
+      pkgs.grafanaPlugins.prometheus
+      pkgs.grafanaPlugins.loki
+      pkgs.grafanaPlugins.grafana-pyroscope-app
     ];
 
     provision = {

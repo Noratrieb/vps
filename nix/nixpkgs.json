@@ -1,10 +1,10 @@
 {
-  "nixos-26.05": {
-    "lastUpdated": "2026-12-14T17:45:43.135Z",
-    "commit": "d80303f81960ce9fb2a936d5346dc2d84b847b6f"
+  "nixos-26.11": {
+    "lastUpdated": "2026-12-27T16:38:43.903Z",
+    "commit": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957"
   },
   "nixos-unstable": {
-    "lastUpdated": "2026-12-14T17:45:43.449Z",
-    "commit": "a349d4b3ce421fa2a68b233bf13609665ebf0884"
+    "lastUpdated": "2026-12-27T16:38:25.489Z",
+    "commit": "08188e72276848880a783b2a36619fe3766f3173"
   }
 }
