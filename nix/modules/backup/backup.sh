@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -euo pipefail
+set -euxo pipefail
 
 time="$(date --iso-8601=s --utc)"
 echo "Starting backup procedure with time=$time"
@@ -54,7 +54,7 @@ for pg_config in $pg_dumps; do
     xz -f "$tmppath" > "$tmppath.xz"
 
     echo "Uplading file"
-    aws --endpoint-url "$S3_ENDPOINT" s3 cp "$tmppath" "garage/$S3_BUCKET/$app/$time/$dbName.bak.xz"
+    aws --endpoint-url "$S3_ENDPOINT" s3 cp "$tmppath.xz" "s3://$S3_BUCKET/$app/$time/$dbName.bak.xz"
     echo "Uploaded file"
 
     podman exec "$containerName" rm "/tmp/db.bak"
