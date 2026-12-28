@@ -1,6 +1,9 @@
 { config, ... }:
 let nasDir = "/mnt/nas/HEY/_Nora/paperless"; in {
-  age.secrets.paperless_env.file = ../../secrets/paperless_env.age;
+  age.secrets.paperless_env = {
+    file = ../../secrets/paperless_env.age;
+    owner = "paperless";
+  };
 
   services.paperless = {
     enable = true;
@@ -21,6 +24,7 @@ let nasDir = "/mnt/nas/HEY/_Nora/paperless"; in {
       onCalendar = "02:25:00";
     };
   };
+  systemd.services.paperless-exporter.serviceConfig.EnvironmentFile = [ config.age.secrets.paperless_env.path ];
 
   services.caddy.virtualHosts."paperless.internal.noratrieb.dev" = {
     extraConfig = ''
