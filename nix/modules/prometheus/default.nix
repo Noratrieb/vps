@@ -282,7 +282,7 @@
   };
   users.groups.pyroscope = { };
 
-  services.victorialogs = {
+  /*services.victorialogs = {
     enable = true;
-  };
+  };*/
 }

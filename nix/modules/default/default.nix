@@ -256,13 +256,16 @@ in
       labels = {
         job  = "systemd-journal",
         node = "${name}",
+        server = "${name}",
       }
 
-      forward_to = [loki.relabel.journal.receiver]
+      relabel_rules = loki.relabel.journal.rules
+
+      forward_to = [loki.write.default.receiver]
     }
 
     loki.relabel "journal" {
-      forward_to = [loki.write.default.receiver]
+      forward_to = []
 
       rule {
         source_labels = ["__journal__message"]
@@ -290,14 +293,15 @@ in
         url = "http://loki.internal:3100/loki/api/v1/push"
       }
 
-      endpoint {
-        url = "http://loki.internal:9428/insert/loki/api/v1/push"
-      }
+      // victorialogs
+      // endpoint {
+      //   url = "http://loki.internal:9428/insert/loki/api/v1/push"
+      // }
     }
 
     // ------------ PYROSCOPE PARTS
 
-    discovery.process "all" {
+    /*discovery.process "all" {
       discover_config {
         cgroup_path = true
         container_id = true
@@ -333,7 +337,7 @@ in
       external_labels = {
         "instance" = sys.env("HOSTNAME"),
       }
-    }
+    }*/
   '';
 
   deployment.tags = networkingConfig."${name}".tags;
