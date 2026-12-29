@@ -29,8 +29,15 @@ in
     package = caddy;
     logFormat = ''
       output stdout
-      format json {
-        message_key "_msg"
+      format filter {
+        request>remote_ip ip_mask 16 32
+        request>client_ip ip_mask 16 32
+        request>headers>X-Forwarded-For delete
+        request>headers>Cookie delete
+
+        wrap json {
+          message_key "_msg"
+        }
       }
     '';
     globalConfig = ''
