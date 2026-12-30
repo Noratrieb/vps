@@ -230,12 +230,13 @@
   '';
 
 
-  age.secrets.pyroscope_s3_secret = {
+  /*
+    age.secrets.pyroscope_s3_secret = {
     file = ../../secrets/pyroscope_s3_secret.age;
     owner = config.users.users.pyroscope.name;
-  };
+    };
 
-  systemd.services.pyroscope =
+    systemd.services.pyroscope =
     let
       pyroscope = pkgs.fetchzip {
         url = "https://github.com/grafana/pyroscope/releases/download/v1.14.0/pyroscope_1.14.0_linux_amd64.tar.gz";
@@ -274,13 +275,14 @@
       };
     };
 
-  users.users.pyroscope = {
+    users.users.pyroscope = {
     group = "pyroscope";
     isSystemUser = true;
     home = "/var/lib/pyroscope";
     createHome = true;
-  };
-  users.groups.pyroscope = { };
+    };
+    users.groups.pyroscope = { };
+  */
 
   /*services.victorialogs = {
     enable = true;

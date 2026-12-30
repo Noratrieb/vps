@@ -13,14 +13,15 @@ in
   systemd.services.killua = {
     description = "killua, an awesome discord bot";
     wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" ];
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
     environment = {
       BOT_TOKEN_PATH = config.age.secrets.widetom_bot_token.path;
       CONFIG_PATH = config.age.secrets.widetom_config_toml.path;
     };
     serviceConfig = {
       DynamicUser = true;
-      ExecStart = "${lib.getExe' pkgs.jdk17 "java"} -jar ${jarfile}";
+      ExecStart = "${lib.getExe' pkgs.jdk25 "java"} -jar ${jarfile}";
       EnvironmentFile = [ config.age.secrets.killua_env.path ];
     };
   };

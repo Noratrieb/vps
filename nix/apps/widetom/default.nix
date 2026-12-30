@@ -24,14 +24,14 @@ in
   systemd.services.widetom = {
     description = "widetom, the extremely funny discord bot";
     wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" "nss-lookup.target" ];
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
     environment = {
       BOT_TOKEN_PATH = config.age.secrets.widetom_bot_token.path;
       CONFIG_PATH = config.age.secrets.widetom_config_toml.path;
     };
     serviceConfig = {
       Restart = "on-failure";
-      StartLimitInterval = 500;
       DynamicUser = true;
       ExecStart = lib.getExe widetom;
       PrivateDevices = true;
