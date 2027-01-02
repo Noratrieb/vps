@@ -1,4 +1,14 @@
 { pkgs, ... }: {
+  services.unbound = {
+    enable = true;
+    settings = {
+      server = {
+        rrset-cache-size = "64M";
+        discard-timeout = "4800";
+      };
+    };
+  };
+
   services.matrix-continuwuity = {
     enable = true;
     package = pkgs.matrix-continuwuity;
@@ -14,6 +24,8 @@
           client = "https://matrix.noratrieb.dev";
           support_page = "https://noratrieb.dev";
         };
+        dns_cache_entries = 0;
+        dns_servers = [ "127.0.0.1" ]; # unbound
       };
     };
   };

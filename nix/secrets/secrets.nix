@@ -16,6 +16,7 @@ in
   "openolat_db_password.age".publicKeys = [ dimetrodon ];
   "minio_env_file.age".publicKeys = [ dimetrodon trilobite ];
   "garage_secrets.age".publicKeys = [ dimetrodon diplodocus trilobite triceratops ptilodus ];
+  "garage_aws_credentials.age".publicKeys = [ dimetrodon diplodocus trilobite triceratops ptilodus ];
   "caddy_s3_key_secret.age".publicKeys = [ dimetrodon diplodocus trilobite triceratops ptilodus ];
   "registry_htpasswd.age".publicKeys = [ dimetrodon ];
   "registry_s3_key_secret.age".publicKeys = [ dimetrodon ];

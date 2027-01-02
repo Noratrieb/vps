@@ -2,12 +2,32 @@
 let
   rpcPort = 3901;
   adminPort = 3903;
+  garage-client = (
+    let
+      awsConfig = (pkgs.writeText "config.json" "
+          [default]
+          region=garage
+          endpoint_url = http://127.0.0.1:3900
+          s3 =
+            addressing_style = path
+        ");
+    in
+    (pkgs.writeShellApplication {
+      name = "garage-client";
+      runtimeInputs = [ pkgs.awscli2 ];
+      text = ''
+        AWS_CONFIG_FILE=${awsConfig} AWS_SHARED_CREDENTIALS_FILE=${config.age.secrets.garage_aws_credentials.path} exec aws s3 "$@"
+      '';
+    })
+  );
 in
 {
   age.secrets.garage_secrets.file = ../../secrets/garage_secrets.age;
+  age.secrets.garage_aws_credentials.file = ../../secrets/garage_aws_credentials.age;
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = [
     # minio-client?
+    garage-client
   ];
 
   networking.firewall.interfaces.wg0.allowedTCPPorts = [
